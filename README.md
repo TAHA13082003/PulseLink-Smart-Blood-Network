@@ -41,3 +41,4 @@ Finding reliable blood donors during medical emergencies in Bangladesh often rel
 
 **Supervised By:**  
 Md Rashedul Alam, Lecturer, Department of Software Engineering, Daffodil International University (DIU)
+Status: Active Development
