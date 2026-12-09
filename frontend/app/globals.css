@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme { --color-brand: #b5122c; --color-ink: #2a0a10; --color-line: #f3d5da; }
+
+@layer base {
+  body { @apply bg-white font-sans leading-normal text-ink; }
+  a { @apply text-brand underline; }
+  h1 { @apply my-6 text-4xl font-bold leading-tight sm:text-6xl; }
+  h2 { @apply mb-3 mt-8 text-2xl font-bold; }
+  h3 { @apply mb-2 mt-5 text-lg font-semibold; }
+  p, ul { @apply my-3; }
+  li { @apply mb-4; }
+  input, select { @apply max-w-full rounded-md border border-rose-300 p-2.5; }
+  input[type="checkbox"] { @apply w-4; }
+  button { @apply cursor-pointer rounded-md bg-brand px-4 py-2.5 text-white hover:bg-red-900; }
+  nav, footer { @apply flex flex-wrap gap-5 border-line p-4; }
+  nav { @apply border-b; }
+  footer { @apply border-t; }
+  main { @apply mx-auto max-w-3xl p-6; }
+  form { @apply my-3 grid gap-3; }
+  label { @apply grid gap-1; }
+}
+
+@layer components {
+  .button { @apply inline-block rounded-md bg-brand px-4 py-2.5 text-white no-underline; }
+  .row { @apply flex flex-wrap items-center gap-3; }
+  .drop { @apply m-10 size-28 bg-brand; border-radius: 0 50% 50% 50%; transform: rotate(45deg); }
+  .drop.gl { width: 160px; height: 200px; background: none; border-radius: 0; transform: none; }
+  .heart { @apply relative mx-auto h-48 max-w-56; }
+  .heart i { @apply absolute size-2.5 rounded-full bg-brand; box-shadow: 0 0 10px #ff4d68; }
+}

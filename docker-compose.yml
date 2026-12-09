@@ -1,0 +1,35 @@
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+    DEBUG: "1"
+    DB_HOST: db
+    DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    REDIS_URL: redis://redis:6379/0
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment: {POSTGRES_USER: pulselink, POSTGRES_DB: pulselink, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "pulselink"], interval: 5s, retries: 20}
+  redis:
+    image: redis:7-alpine
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: {db: {condition: service_healthy}, redis: {condition: service_started}}
+  worker:
+    <<: *app
+    command: celery -A config worker -l info
+    depends_on: [api]
+  beat:
+    <<: *app
+    command: celery -A config beat -l info -s /tmp/beat
+    depends_on: [api]
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+volumes:
+  pg:

@@ -1,0 +1,36 @@
+from django.contrib import admin
+from django.urls import path
+from rest_framework_simplejwt.views import TokenRefreshView
+from drf_spectacular.views import SpectacularAPIView
+from core import channels, manage_api, account, api, contacts, extras
+urlpatterns = [path("admin/", admin.site.urls),
+    path("api/register/", api.Register.as_view()),
+    path("api/login/", api.Login.as_view()),
+    path("api/refresh/", TokenRefreshView.as_view()),
+    path("api/donor/", api.Profile.as_view()),
+    path("api/requests/", api.Requests.as_view()),
+    path("api/requests/<int:pk>/", api.RequestDetail.as_view()),
+    path("api/requests/<int:pk>/cancel/", api.Cancel.as_view()),
+    path("api/requests/<int:pk>/matches/", api.Matches.as_view()),
+    path("api/requests/<int:pk>/contacts/", contacts.Contacts.as_view()),
+    path("api/inbox/", contacts.Inbox.as_view()),
+    path("api/invitations/<int:pk>/respond/", contacts.Respond.as_view()),
+    path("api/assistant/", extras.Assistant.as_view()),
+    path("api/forecast/", extras.Forecast.as_view()),
+    path("api/schema/", SpectacularAPIView.as_view()),
+    path("api/me/", account.Me.as_view()),
+    path("api/password-reset/", account.Reset.as_view()),
+    path("api/password-reset/confirm/", account.ResetConfirm.as_view()),
+    path("api/requests/<int:pk>/history/", account.History.as_view()),
+    path("api/dashboard/", account.Dashboard.as_view()),
+    path("api/availability/", manage_api.Availability.as_view()),
+    path("api/admin/donors/", manage_api.AdminDonors.as_view()),
+    path("api/admin/donors/<int:pk>/verify/", manage_api.Verify.as_view()),
+    path("api/admin/overview/", manage_api.Overview.as_view()),
+    path("api/impact/", manage_api.Impact.as_view()),
+    path("api/admin/users/<int:pk>/active/", manage_api.SetActive.as_view()),
+    path("api/admin/report/", manage_api.Report.as_view()),
+    path("api/sms/", channels.SmsStart.as_view()),
+    path("api/sms/confirm/", channels.SmsConfirm.as_view()),
+    path("api/push/", channels.Push.as_view()),
+    path("api/donations/", api.Donations.as_view())]
