@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Activity, AlertTriangle, Droplets, RefreshCw, TrendingDown, TrendingMinus, TrendingUp, Users } from 'lucide-react';
+import { Activity, AlertTriangle, Droplets, RefreshCw, TrendingDown, Minus, TrendingUp, Users } from 'lucide-react';
 import { api } from '../api';
 
 const MONTH_NAMES = [
@@ -56,7 +56,7 @@ function TrendIndicator({ trend }) {
   }
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#52525b', fontSize: 13 }}>
-      <TrendingMinus size={15} /> Steady
+      <Minus size={15} /> Steady
     </span>
   );
 }
